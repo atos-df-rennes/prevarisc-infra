@@ -6,10 +6,16 @@ Dépôt de l'infrastructure Docker pour Prevarisc. Il orchestre les dépôts app
 |---|---|
 | `prevarisc/` | Référence historique Zend 1.12 (lecture seule, non livrée aux clients) |
 | `prevarisc-migration/` | Application Symfony 7.4 en production ; les corrections et évolutions se font dans ce dépôt |
-| `prevarisc-passerelle-platau/` | Package applicatif de communication avec l'API Plat'AU, destiné à être intégré à terme dans l'application |
+| `prevarisc-passerelle-platau/` | Passerelle Plat'AU autonome, conservée pendant la coexistence en 3.x avec les commandes intégrées à Prevarisc |
 | [`odtphp`](https://github.com/atos-df-rennes/odtphp) | Fork maintenu pour compatibilité avec la stack PHP actuelle, utilisé comme dépendance Composer de l'application |
 
 ---
+
+Les commandes Plat'AU intégrées sont présentes sur `develop` de l'application.
+Leur présence ne bascule pas les crons et ne supprime pas la passerelle
+autonome. Le healthcheck web utilise encore sa configuration historique.
+Consulter le [plan d'intégration](docs/platau/integration_application/plan.md)
+et la documentation de la version applicative déployée avant toute bascule.
 
 ## Installation de développement
 
