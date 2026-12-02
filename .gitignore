@@ -16,3 +16,4 @@ apache/httpd-auth-main.conf
 # Worktrees de migration (repos git imbriqués)
 prevarisc-migration-worktree-*/
 prevarisc-worktree-*/
+/php/legacy/assets/

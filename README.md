@@ -47,6 +47,70 @@ Pour la liste brute : `castor list`
 
 ---
 
+## Comparaison ponctuelle avec le legacy
+
+Le fichier optionnel `compose.legacy.yaml` expose Zend sous PHP 7.1.33 sur
+<http://localhost:7070>, uniquement sur l'interface locale. Il utilise une base
+MariaDB distincte, sans port publié. Le code historique est monté en lecture
+seule ; les pièces jointes sont copiées dans un volume indépendant accessible
+en écriture. Le cache et le cookie de session sont séparés. Les modifications
+de droits et de pièces jointes dans cette copie ne sont pas répercutées dans Symfony.
+
+Préparer les assets Bootstrap 2 supprimés du checkout historique, sans le modifier :
+
+```bash
+mkdir -p php/legacy/assets
+git -C prevarisc archive 8f7ef8a0^ public/css public/js public/min public/images public/img \
+  | tar -x --strip-components=1 -C php/legacy/assets
+```
+
+Au premier démarrage, créer la base et y importer une copie de la base courante.
+**Relancer l'import remplace les données de la copie legacy.**
+
+```bash
+docker compose -f compose.dev.yaml -f compose.legacy.yaml up -d --no-deps --wait legacy-db
+set -o pipefail
+docker compose -f compose.dev.yaml exec -T db sh -c \
+  'export MYSQL_PWD="$MYSQL_ROOT_PASSWORD"; exec mariadb-dump -uroot --single-transaction --skip-lock-tables --hex-blob "$MYSQL_DATABASE"' \
+  | docker compose -f compose.dev.yaml -f compose.legacy.yaml exec -T legacy-db sh -c \
+    'export MYSQL_PWD="$MYSQL_PASSWORD"; exec mariadb -u"$MYSQL_USER" "$MYSQL_DATABASE"'
+```
+
+Copier les fichiers une seule fois dans le volume dédié. La commande refuse
+d'écraser un volume déjà peuplé et ne modifie pas les fichiers de Symfony :
+
+```bash
+docker compose -f compose.dev.yaml -f compose.legacy.yaml run --rm --no-deps --user root \
+  -v "$PWD/prevarisc-migration/public/data:/tmp/legacy-source:ro" \
+  --entrypoint sh legacy -ec '
+    target=/var/www/html/prevarisc-migration/public/data
+    test -z "$(ls -A "$target")" || { echo "Volume legacy non vide : copie annulée." >&2; exit 1; }
+    cp -a /tmp/legacy-source/. "$target/"
+    chown -R www-data:www-data "$target"
+    chmod -R u+rwX "$target"
+  '
+docker compose -f compose.dev.yaml -f compose.legacy.yaml up -d --no-deps --build legacy
+```
+
+Pour les démarrages suivants, sans réimporter la base :
+
+```bash
+docker compose -f compose.dev.yaml -f compose.legacy.yaml up -d legacy
+```
+
+Pour arrêter uniquement cet environnement, en conservant sa base et ses fichiers :
+
+```bash
+docker compose -f compose.dev.yaml -f compose.legacy.yaml stop legacy legacy-db
+```
+
+PHP 7.1 est obsolète : ne pas exposer ce service sur le réseau. L'authentification
+CAS/LDAP/NTLM et les courriels y sont désactivés. Zend ne reconnaît que les anciens
+mots de passe MD5 salés, pas ceux réencodés par Symfony. Les ajouts, modifications
+et suppressions de pièces jointes ne concernent que la copie legacy.
+
+---
+
 ## Installation de production
 
 À venir.

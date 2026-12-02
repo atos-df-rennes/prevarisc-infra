@@ -1,0 +1,34 @@
+# Optional local Zend reference:
+# docker compose -f compose.dev.yaml -f compose.legacy.yaml up -d --build legacy
+# The legacy database must be populated from a dump before logging in.
+services:
+  legacy:
+    build:
+      context: ./php/legacy
+    ports:
+      - "127.0.0.1:7070:80"
+    volumes:
+      - ./prevarisc:/var/www/html/prevarisc:ro
+      - legacy_files_data:/var/www/html/prevarisc-migration/public/data
+      - ./apache/legacy.conf:/etc/apache2/sites-available/000-default.conf:ro
+      - ./apache/httpd-prevarisc-config.conf:/etc/apache2/httpd-prevarisc-config.conf:ro
+    tmpfs:
+      - /home/prv/cache:mode=1777
+    depends_on:
+      legacy-db:
+        condition: service_healthy
+
+  legacy-db:
+    extends:
+      file: compose.dev.yaml
+      service: db
+    ports: !reset []
+    volumes: !override
+      - legacy_db_data:/var/lib/mysql
+      - ./mysql/my.cnf:/etc/mysql/conf.d/my.cnf:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+
+volumes:
+  legacy_db_data:
+  legacy_files_data:
