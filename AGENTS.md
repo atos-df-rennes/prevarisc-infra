@@ -8,7 +8,7 @@ This repository contains the shared Docker and Castor infrastructure. Applicatio
 - Never modify `prevarisc/`.
 - Never switch or check out a different branch without explicit user permission.
 - Do not add Symfony Messenger, a scheduler, or another feature requiring a long-running worker process; client infrastructure changes are too costly to roll out.
-- Do not commit unless requested. When committing, use Conventional Commits (`type(scope): description`).
+- Commit completed task changes using the Conventional Commits format defined in `GIT_FLOW.md` (`type(scope): description`). Write commit messages in French.
 
 ## Validation
 
