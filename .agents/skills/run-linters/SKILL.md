@@ -1,11 +1,11 @@
 ---
 name: run-linters
-description: Guide de référence pour lancer les linters/tests Prevarisc (PHPStan, Rector/PHP-CS-Fixer/Twig-CS-Fixer, PHPUnit) via castor, avec la bonne commande et le bon mode (check vs écriture) selon la situation.
+description: Choisir les commandes Castor de lint et de test pour l'application Prevarisc, en distinguant vérification et modification des fichiers.
 ---
 
-# Skill : Commandes de lint et de test — infrastructure Prevarisc
+# Commandes de lint et de test — application Prevarisc
 
-Ce skill référence les tâches Castor disponibles dans le dépôt `prevarisc-infra/`. Exécuter les commandes depuis sa racine. Pour une tâche ciblant uniquement `prevarisc-migration/`, le skill `validate-application` du dépôt applicatif documente la même validation et les commandes sous-jacentes.
+Exécuter les commandes depuis la racine de `prevarisc-infra/`. Elles ciblent l'application `prevarisc-migration/`, pas les fichiers d'infrastructure. Pour les détails et les autres tâches, voir `CASTOR.md`.
 
 ## Commandes nominales
 
@@ -16,12 +16,12 @@ Ce skill référence les tâches Castor disponibles dans le dépôt `prevarisc-i
 | `castor symfony:refactor` | Rector | Applique les refactorings Rector |
 | `castor symfony:test` | PHPUnit | Lance les tests ; exclut le groupe `functional` par défaut |
 | `castor symfony:test --all` | PHPUnit | Inclut également le groupe `functional` |
-| `castor symfony:validate` | PHPStan, Rector, PHP-CS-Fixer, Twig-CS-Fixer, PHPUnit | Vérifications en lecture seule : Rector/PHP-CS-Fixer en `--dry-run`, Twig-CS-Fixer en `check`, PHPUnit hors groupe `functional` |
+| `castor symfony:validate` | Swiss Knife, PHPStan, Rector, PHP-CS-Fixer, Twig-CS-Fixer, PHPUnit | Détecte les conflits, puis exécute les vérifications et les tests hors groupe `functional` ; Rector et les fixers ne corrigent pas les fichiers |
 
 ## Points importants
 
 - `castor symfony:cs` modifie les fichiers. Utiliser `castor symfony:validate` pour vérifier le style sans écriture.
-- `castor symfony:validate` lance PHPStan, Rector, les deux fixers, puis PHPUnit en mode séquentiel et s'arrête au premier échec.
+- `castor symfony:validate` vérifie les marqueurs de conflits, puis lance PHPStan, Rector, les deux fixers et PHPUnit en mode séquentiel ; il s'arrête au premier échec.
 - `castor symfony:test` (sans `--all`) est la commande nominale pour valider les changements applicatifs. Les tests end-to-end navigateur sont dans `prevarisc-migration/cypress/`; `tests/Functional/` contient des tests PHPUnit HTTP de plus bas niveau.
 
 ## Cas d'usage typiques
