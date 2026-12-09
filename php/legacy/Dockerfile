@@ -22,8 +22,11 @@ RUN sed -i \
 
 # Assets removed from the reference checkout in 8f7ef8a0, kept outside its sources.
 COPY assets/ /var/www/legacy-public/
-RUN ln -s /var/www/html/prevarisc/public/index.php /var/www/legacy-public/index.php \
-    && ln -s /var/www/html/prevarisc/public/.htaccess /var/www/legacy-public/.htaccess \
-    && ln -s /var/www/html/prevarisc/public/favicon.ico /var/www/legacy-public/favicon.ico
+COPY index.php /var/www/legacy-public/index.php
+# OdtPHP/PclZip creates and removes ./tmp; keep that outside the read-only sources.
+RUN ln -s /var/www/html/prevarisc/public/.htaccess /var/www/legacy-public/.htaccess \
+    && ln -s /var/www/html/prevarisc/public/favicon.ico /var/www/legacy-public/favicon.ico \
+    && chgrp www-data /var/www/legacy-public \
+    && chmod 1775 /var/www/legacy-public
 
 WORKDIR /var/www/html/prevarisc
