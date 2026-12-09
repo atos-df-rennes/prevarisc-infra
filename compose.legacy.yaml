@@ -9,7 +9,7 @@ services:
       - "127.0.0.1:7070:80"
     volumes:
       - ./prevarisc:/var/www/html/prevarisc:ro
-      - legacy_files_data:/var/www/html/prevarisc-migration/public/data
+      - ./legacy-data:/var/www/html/prevarisc-migration/public/data
       - ./apache/legacy.conf:/etc/apache2/sites-available/000-default.conf:ro
       - ./apache/httpd-prevarisc-config.conf:/etc/apache2/httpd-prevarisc-config.conf:ro
     tmpfs:
@@ -31,4 +31,3 @@ services:
 
 volumes:
   legacy_db_data:
-  legacy_files_data:

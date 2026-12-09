@@ -52,8 +52,8 @@ Pour la liste brute : `castor list`
 Le fichier optionnel `compose.legacy.yaml` expose Zend sous PHP 7.1.33 sur
 <http://localhost:7070>, uniquement sur l'interface locale. Il utilise une base
 MariaDB distincte, sans port publié. Le code historique est monté en lecture
-seule ; les pièces jointes sont copiées dans un volume indépendant accessible
-en écriture. Le cache et le cookie de session sont séparés. Les modifications
+seule ; les pièces jointes sont copiées dans le dossier indépendant `legacy-data/`
+(accessible sur le filesystem, ex. pour comparer les fichiers générés). Le cache et le cookie de session sont séparés. Les modifications
 de droits et de pièces jointes dans cette copie ne sont pas répercutées dans Symfony.
 
 Préparer les assets Bootstrap 2 supprimés du checkout historique, sans le modifier :
@@ -76,15 +76,16 @@ docker compose -f compose.dev.yaml exec -T db sh -c \
     'export MYSQL_PWD="$MYSQL_PASSWORD"; exec mariadb -u"$MYSQL_USER" "$MYSQL_DATABASE"'
 ```
 
-Copier les fichiers une seule fois dans le volume dédié. La commande refuse
-d'écraser un volume déjà peuplé et ne modifie pas les fichiers de Symfony :
+Copier les fichiers une seule fois dans `legacy-data/`. La commande refuse
+d'écraser un dossier déjà peuplé et ne modifie pas les fichiers de Symfony :
 
 ```bash
+mkdir -p legacy-data
 docker compose -f compose.dev.yaml -f compose.legacy.yaml run --rm --no-deps --user root \
   -v "$PWD/prevarisc-migration/public/data:/tmp/legacy-source:ro" \
   --entrypoint sh legacy -ec '
     target=/var/www/html/prevarisc-migration/public/data
-    test -z "$(ls -A "$target")" || { echo "Volume legacy non vide : copie annulée." >&2; exit 1; }
+    test -z "$(ls -A "$target")" || { echo "Dossier legacy-data non vide : copie annulée." >&2; exit 1; }
     cp -a /tmp/legacy-source/. "$target/"
     chown -R www-data:www-data "$target"
     chmod -R u+rwX "$target"

@@ -17,3 +17,4 @@ apache/httpd-auth-main.conf
 prevarisc-migration-worktree-*/
 prevarisc-worktree-*/
 /php/legacy/assets/
+/legacy-data/
