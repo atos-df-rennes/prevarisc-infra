@@ -9,7 +9,7 @@ use function Castor\exit_code;
 use function Castor\io;
 use function Castor\run;
 
-#[AsTask(namespace: 'docker', description: 'Start Prevarisc')]
+#[AsTask(namespace: 'docker', description: 'Démarrer Prevarisc')]
 function start(
     #[ASOption(name: 'watch', mode: InputOption::VALUE_NONE, description: 'Surveille les fichiers Apache/PHP et recharge automatiquement')]
     bool $watch
@@ -24,7 +24,7 @@ function start(
     }
 }
 
-#[AsTask(namespace: 'docker', description: 'Stop Prevarisc')]
+#[AsTask(namespace: 'docker', description: 'Arrêter Prevarisc')]
 function stop(): void
 {
     io()->title('Stoping Prevarisc.');
@@ -32,7 +32,7 @@ function stop(): void
     exit_code(['docker', 'compose', '--file', 'compose.dev.yaml', 'down', '--remove-orphans']);
 }
 
-#[AsTask(namespace: 'docker', description: 'Restart Prevarisc')]
+#[AsTask(namespace: 'docker', description: 'Redémarrer Prevarisc')]
 function restart(): void
 {
     io()->title('Restarting Prevarisc.');
@@ -41,7 +41,7 @@ function restart(): void
     start(false);
 }
 
-#[AsTask(namespace: 'docker', description: 'Rebuild and restart Prevarisc containers')]
+#[AsTask(namespace: 'docker', description: 'Reconstruire et redémarrer les conteneurs Prevarisc')]
 function rebuild(): void
 {
     io()->title('Rebuilding Prevarisc containers.');
@@ -52,7 +52,7 @@ function rebuild(): void
     io()->success('Containers rebuilt and restarted.');
 }
 
-#[AsTask(namespace: 'docker', description: 'Follow Docker logs (all containers or a specific one)')]
+#[AsTask(namespace: 'docker', description: 'Suivre les journaux Docker (tous les conteneurs ou un conteneur spécifique)')]
 function logs(
     #[AsArgument(name: 'service', description: 'Nom du service Docker à surveiller (ex: app, db, platau). Tous si omis.')]
     string $service = ''
@@ -68,7 +68,7 @@ function logs(
     run($cmd);
 }
 
-#[AsTask(name: 'shell', namespace: 'docker', description: 'Open an interactive shell inside the app container')]
+#[AsTask(name: 'shell', namespace: 'docker', description: 'Ouvrir un shell interactif dans le conteneur de l’application')]
 function dockerShell(): void
 {
     io()->title('Opening shell in app container.');

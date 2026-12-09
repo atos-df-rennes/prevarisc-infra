@@ -12,7 +12,7 @@ use function Castor\io;
 use function Castor\parallel;
 use function Castor\run;
 
-#[AsTask(name: 'cs', namespace: 'symfony', description: 'Fix coding style for Symfony application')]
+#[AsTask(name: 'cs', namespace: 'symfony', description: 'Corriger le style de code de l’application Symfony')]
 function symfonyCs(): void
 {
     io()->title('Fixing coding style for Symfony application');
@@ -24,7 +24,7 @@ function symfonyCs(): void
     exit_code(['docker', 'compose', '--file', 'compose.dev.yaml', 'exec', '-w', '/var/www/html/prevarisc-migration', 'app', 'tools/vendor/bin/twig-cs-fixer', 'fix']);
 }
 
-#[AsTask(name: 'refactor', namespace: 'symfony', description: 'Refactor Symfony application')]
+#[AsTask(name: 'refactor', namespace: 'symfony', description: 'Refactoriser l’application Symfony')]
 function symfonyRefactor(): void
 {
     io()->title('Refactoring Symfony application');
@@ -33,7 +33,7 @@ function symfonyRefactor(): void
     exit_code(['docker', 'compose', '--file', 'compose.dev.yaml', 'exec', '-w', '/var/www/html/prevarisc-migration', 'app', 'tools/vendor/bin/rector']);
 }
 
-#[AsTask(name: 'analyse', namespace: 'symfony', description: 'Analyse Symfony application')]
+#[AsTask(name: 'analyse', namespace: 'symfony', description: 'Analyser l’application Symfony')]
 function symfonyAnalyse(): void
 {
     io()->title('Analysing Symfony application');
@@ -42,11 +42,11 @@ function symfonyAnalyse(): void
     run(['docker', 'compose', '--file', 'compose.dev.yaml', 'exec', '-w', '/var/www/html/prevarisc-migration', 'app', 'tools/vendor/bin/phpstan', '--memory-limit=-1']);
 }
 
-#[AsTask(name: 'dependencies', namespace: 'symfony', description: 'Check outdated direct dependencies of the application and tools')]
+#[AsTask(name: 'dependencies', namespace: 'symfony', description: 'Vérifier les dépendances directes obsolètes de l’application et des outils')]
 function symfonyDependencies(
-    #[AsOption(name: 'target', mode: InputOption::VALUE_REQUIRED, description: 'Composer project to check: all, app or tools')]
+    #[AsOption(name: 'target', mode: InputOption::VALUE_REQUIRED, description: 'Projet Composer à vérifier : all, app ou tools')]
     string $target = 'all',
-    #[AsOption(name: 'limit', mode: InputOption::VALUE_REQUIRED, description: 'Fail when the outdated package count reaches this limit (per project)')]
+    #[AsOption(name: 'limit', mode: InputOption::VALUE_REQUIRED, description: 'Échouer lorsque le nombre de paquets obsolètes atteint cette limite (par projet)')]
     int $limit = 5
 ): void
 {
@@ -83,7 +83,7 @@ function symfonyDependencies(
     }
 }
 
-#[AsTask(name: 'conflicts', namespace: 'symfony', description: 'Check the application for unresolved Git conflict markers')]
+#[AsTask(name: 'conflicts', namespace: 'symfony', description: 'Vérifier l’absence de marqueurs de conflit Git dans l’application')]
 function symfonyConflicts(): void
 {
     io()->section('Checking Git conflict markers');
@@ -99,11 +99,11 @@ function symfonyConflicts(): void
     ]);
 }
 
-#[AsTask(name: 'duplicates', namespace: 'symfony', description: 'Diagnose duplicated PHP code in src (independent of validation)')]
+#[AsTask(name: 'duplicates', namespace: 'symfony', description: 'Détecter le code PHP dupliqué dans src (indépendamment des vérifications)')]
 function symfonyDuplicates(
-    #[AsOption(name: 'min-tokens', mode: InputOption::VALUE_REQUIRED, description: 'Minimum number of tokens in a duplicated block')]
+    #[AsOption(name: 'min-tokens', mode: InputOption::VALUE_REQUIRED, description: 'Nombre minimal de tokens dans un bloc dupliqué')]
     int $minTokens = 150,
-    #[AsOption(name: 'min-lines', mode: InputOption::VALUE_REQUIRED, description: 'Minimum number of lines in a duplicated block')]
+    #[AsOption(name: 'min-lines', mode: InputOption::VALUE_REQUIRED, description: 'Nombre minimal de lignes dans un bloc dupliqué')]
     int $minLines = 5
 ): void
 {
@@ -119,9 +119,9 @@ function symfonyDuplicates(
     ]);
 }
 
-#[AsTask(name: 'metrics', namespace: 'symfony', description: 'Generate local PhpMetrics reports for src (without Composer network analysis)')]
+#[AsTask(name: 'metrics', namespace: 'symfony', description: 'Générer des rapports PhpMetrics locaux pour src (sans analyse réseau de Composer)')]
 function symfonyMetrics(
-    #[AsOption(name: 'keep-baseline', mode: InputOption::VALUE_NONE, description: 'Keep the existing baseline instead of replacing it with the current report')]
+    #[AsOption(name: 'keep-baseline', mode: InputOption::VALUE_NONE, description: 'Conserver la baseline existante au lieu de la remplacer par le rapport actuel')]
     bool $keepBaseline
 ): void
 {
@@ -278,7 +278,7 @@ PHP
     }
 }
 
-#[AsTask(name: 'test', namespace: 'symfony', description: 'Test Symfony application')]
+#[AsTask(name: 'test', namespace: 'symfony', description: 'Tester l’application Symfony')]
 function symfonyTest(
     #[AsOption(name: 'all', mode: InputOption::VALUE_NONE, description: 'Lance la suite complète de tests incluant les tests fonctionnels')]
     bool $all
@@ -296,7 +296,7 @@ function symfonyTest(
     run(['docker', 'compose', '--file', 'compose.dev.yaml', 'exec', '-w', '/var/www/html/prevarisc-migration', 'app', 'php', 'vendor/bin/phpunit', '--testdox', ...$options]);
 }
 
-#[AsTask(name: 'validate', namespace: 'symfony', description: 'Run conflict checks + PHPStan + Rector/CS (dry-run) + tests — stops on first failure')]
+#[AsTask(name: 'validate', namespace: 'symfony', description: 'Vérifier les conflits, lancer PHPStan, Rector/CS (dry-run) et les tests — arrêt à la première erreur')]
 function symfonyValidate(): void
 {
     io()->title('Validating Symfony application');

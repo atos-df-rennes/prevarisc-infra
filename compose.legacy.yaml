@@ -1,6 +1,6 @@
-# Optional local Zend reference:
+# Référence Zend locale facultative :
 # docker compose -f compose.dev.yaml -f compose.legacy.yaml up -d --build legacy
-# The legacy database must be populated from a dump before logging in.
+# La base de données historique doit être alimentée depuis un dump avant de se connecter.
 services:
   legacy:
     build:

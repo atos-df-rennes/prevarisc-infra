@@ -1,17 +1,17 @@
-# Prevarisc infrastructure
+# Infrastructure Prevarisc
 
-This repository contains the shared Docker and Castor infrastructure. Application code lives in separate repositories, notably `prevarisc-migration/` and `prevarisc-passerelle-platau/`; `prevarisc/` is the frozen, read-only Zend reference.
+Ce dépôt contient l'infrastructure Docker et Castor partagée. Le code applicatif se trouve dans des dépôts distincts, notamment `prevarisc-migration/` et `prevarisc-passerelle-platau/` ; `prevarisc/` est la référence Zend figée, en lecture seule.
 
-## Scope and safety
+## Périmètre et sécurité
 
-- Make infrastructure changes in this repository. For application bug fixes and features, work in the relevant application's own Git repository.
-- Never modify `prevarisc/`.
-- Never switch or check out a different branch without explicit user permission.
-- Do not add Symfony Messenger, a scheduler, or another feature requiring a long-running worker process; client infrastructure changes are too costly to roll out.
-- Commit completed task changes using the Conventional Commits format defined in `GIT_FLOW.md` (`type(scope): description`). Write commit messages in French.
+- Modifier l'infrastructure dans ce dépôt. Pour les corrections et évolutions applicatives, travailler dans le dépôt Git de l'application concernée.
+- Ne jamais modifier `prevarisc/`.
+- Ne jamais changer de branche ni en extraire une autre sans l'autorisation explicite de l'utilisateur.
+- Ne pas ajouter Symfony Messenger, un ordonnanceur ou une autre fonctionnalité nécessitant un processus worker de longue durée ; les changements d'infrastructure côté client sont trop coûteux à déployer.
+- Créer un commit pour les changements terminés en respectant le format Conventional Commits défini dans `GIT_FLOW.md` (`type(scope): description`). Rédiger les messages de commit en français.
 
-## Validation
+## Vérifications
 
-- Run Castor commands from this repository root unless a command's documentation says otherwise. See `CASTOR.md` for orchestration and validation tasks.
-- Choose checks appropriate to the changed infrastructure. The `run-linters` skill documents application validation; `castor symfony:validate` validates `prevarisc-migration/`, not infrastructure changes.
-- The application repository contains the `analyse-legacy` skill for comparing current behavior with the frozen reference.
+- Exécuter les commandes Castor depuis la racine de ce dépôt, sauf indication contraire dans leur documentation. Voir `CASTOR.md` pour les tâches d'orchestration et de vérification.
+- Choisir les vérifications adaptées à l'infrastructure modifiée. Le skill `run-linters` décrit les vérifications applicatives ; `castor symfony:validate` vérifie `prevarisc-migration/`, pas les changements d'infrastructure.
+- Le dépôt applicatif contient le skill `analyse-legacy` pour comparer le comportement actuel à la référence figée.
