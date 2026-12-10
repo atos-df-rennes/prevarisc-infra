@@ -10,7 +10,7 @@ use function Castor\parallel;
 
 import(__DIR__);
 
-#[AsTask(description: 'Fix coding style for all applications')]
+#[AsTask(description: 'Corriger le style de code de toutes les applications')]
 function cs(): void
 {
     io()->title('Fixing coding style for all applications');
@@ -25,7 +25,7 @@ function cs(): void
     );
 }
 
-#[AsTask(description: 'Refactor all applications')]
+#[AsTask(description: 'Refactoriser toutes les applications')]
 function refactor(): void
 {
     io()->title('Refactoring all applications');
@@ -40,7 +40,7 @@ function refactor(): void
     );
 }
 
-#[AsTask(description: 'Analyse all applications')]
+#[AsTask(description: 'Analyser toutes les applications')]
 function analyse(): void
 {
     io()->title('Analysing all applications');
@@ -55,7 +55,7 @@ function analyse(): void
     );
 }
 
-#[AsTask(description: 'Test all applications')]
+#[AsTask(description: 'Tester toutes les applications')]
 function test(): void
 {
     io()->title('Testing all applications');

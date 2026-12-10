@@ -8,7 +8,7 @@ use function Castor\finder;
 use function Castor\io;
 use function Castor\run;
 
-#[AsTask(name: 'shell', namespace: 'database', description: 'Open an interactive shell inside the db container')]
+#[AsTask(name: 'shell', namespace: 'database', description: 'Ouvrir un shell interactif dans le conteneur de base de données')]
 function dbShell(): void
 {
     io()->title('Opening shell in db container.');
@@ -19,7 +19,7 @@ function dbShell(): void
     );
 }
 
-#[AsTask(name: 'dump', namespace: 'database', description: 'Make Prevarisc dump from db container to local host (WSL)')]
+#[AsTask(name: 'dump', namespace: 'database', description: 'Exporter un dump Prevarisc du conteneur de base de données vers la machine locale (WSL)')]
 function makeDump(
     #[ASOption(name: 'container', description: 'Nom du conteneur MySQL source')]
     string $container = 'prevarisc-infra-db-1',
@@ -44,7 +44,7 @@ function makeDump(
     io()->success('Dump made successfully.');
 }
 
-#[AsTask(name: 'load', namespace: 'database', description: 'Load a selected Prevarisc dump from local host (WSL) to db container')]
+#[AsTask(name: 'load', namespace: 'database', description: 'Charger un dump Prevarisc sélectionné depuis la machine locale (WSL) vers le conteneur de base de données')]
 function loadDump(
     #[ASOption(name: 'container', description: 'Nom du conteneur MySQL cible')]
     string $container = 'prevarisc-infra-db-1',

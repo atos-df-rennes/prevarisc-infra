@@ -19,7 +19,7 @@ const UPGRADE_SYMFONY_SUPPORTED_VERSIONS = ['5.4', '6.4', '7.4', '8.0'];
 #[AsTask(
     name: 'php',
     namespace: 'upgrade',
-    description: 'Upgrade the project PHP version (Dockerfile, composer.json, phpstan.neon.dist, rector.php) and validate'
+    description: 'Mettre à niveau la version PHP du projet (Dockerfile, composer.json, phpstan.neon.dist, rector.php) et vérifier le résultat'
 )]
 function upgradePhp(
     #[AsOption(
@@ -156,7 +156,7 @@ function upgradePhp(
 #[AsTask(
     name: 'symfony',
     namespace: 'upgrade',
-    description: 'Upgrade the project Symfony version (composer.json symfony/* constraints + extra.symfony.require) and validate'
+    description: 'Mettre à niveau la version Symfony du projet (contraintes symfony/* dans composer.json et extra.symfony.require) et vérifier le résultat'
 )]
 function upgradeSymfony(
     #[AsOption(

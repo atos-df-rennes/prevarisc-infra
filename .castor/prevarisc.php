@@ -18,7 +18,7 @@ use function Castor\watch;
 const MYSQL_IDENTIFIER = 'mysql';
 const MARIADB_IDENTIFIER = 'mariadb';
 
-#[AsTask(namespace: 'prevarisc', description: 'Setup Prevarisc')]
+#[AsTask(namespace: 'prevarisc', description: 'Configurer Prevarisc')]
 function setup(): void
 {
     io()->title('Setting up Prevarisc.');
@@ -156,7 +156,7 @@ function setup(): void
     watchForApacheConfigurationChanges();
 }
 
-#[AsTask(namespace: 'prevarisc', description: 'Installs all composer dependencies and execute Doctrine migrations')]
+#[AsTask(namespace: 'prevarisc', description: 'Installer toutes les dépendances Composer et exécuter les migrations Doctrine')]
 function update(): void
 {
     io()->title('Updating Prevarisc.');
@@ -173,7 +173,7 @@ function update(): void
     run(['docker', 'compose', '--file', 'compose.dev.yaml', 'exec', '-w', '/var/www/html/prevarisc-migration', 'app', 'php', 'bin/console', 'd:m:m', '--no-interaction']);
 }
 
-#[AsTask(name: 'switch', namespace: 'prevarisc', description: 'Switch branches and perform required setup (stop, delete volume, rebuild, load dump, reinstall dependencies)')]
+#[AsTask(name: 'switch', namespace: 'prevarisc', description: 'Changer de branche et effectuer la préparation nécessaire (arrêter, supprimer le volume, reconstruire, charger le dump, réinstaller les dépendances)')]
 function switchBranch(): void
 {
     io()->title('Switching Prevarisc branches.');
