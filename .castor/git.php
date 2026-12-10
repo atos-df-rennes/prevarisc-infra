@@ -305,9 +305,7 @@ function executeMergeStep(array $step): bool
     $mergeCode = exit_code([
         'git', '-C', $dir,
         'merge', '--no-ff', $from,
-        '-m', "chore: merge {$from} into {$to}
-
-Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+        '-m', "chore: merge {$from} into {$to}",
     ]);
 
     if (0 !== $mergeCode) {

@@ -8,9 +8,9 @@ use function Castor\exit_code;
 use function Castor\io;
 use function Castor\run;
 
-#[AsTask(name: 'dependencies', namespace: 'odtphp', description: 'Check outdated direct dependencies of OdtPHP')]
+#[AsTask(name: 'dependencies', namespace: 'odtphp', description: 'Vérifier les dépendances directes obsolètes de OdtPHP')]
 function odtphpDependencies(
-    #[AsOption(name: 'limit', mode: InputOption::VALUE_REQUIRED, description: 'Fail when the outdated package count reaches this limit')]
+    #[AsOption(name: 'limit', mode: InputOption::VALUE_REQUIRED, description: 'Échouer lorsque le nombre de paquets obsolètes atteint cette limite')]
     int $limit = 5
 ): void
 {
@@ -30,7 +30,7 @@ function odtphpDependencies(
     }
 }
 
-#[AsTask(name: 'test', namespace: 'odtphp', description: 'Test OdtPHP')]
+#[AsTask(name: 'test', namespace: 'odtphp', description: 'Tester OdtPHP')]
 function odtphpTest(): void
 {
     io()->title('Testing OdtPHP');

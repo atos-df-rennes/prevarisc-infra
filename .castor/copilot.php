@@ -16,20 +16,20 @@ use function Castor\io;
 #[AsTask(
     name: 'clean-sessions',
     namespace: 'copilot',
-    description: 'List and optionally delete Copilot session folders older than N days'
+    description: 'Lister et éventuellement supprimer les dossiers de session Copilot datant de plus de N jours'
 )]
 function copilotCleanSessions(
     #[ASOption(
         name: 'dry-run',
         mode: InputOption::VALUE_NONE,
-        description: 'List matching sessions but do not delete'
+        description: 'Lister les sessions correspondantes sans les supprimer'
     )]
     bool $dryRun,
     #[ASOption(
         name: 'age',
         shortcut: 'a',
         mode: InputOption::VALUE_REQUIRED,
-        description: 'Age threshold in days (numeric) or "all" to match all sessions. Default: 90'
+        description: 'Âge minimal en jours (nombre) ou "all" pour inclure toutes les sessions. Valeur par défaut : 90'
     )]
     string $age = '90'
 ): void {

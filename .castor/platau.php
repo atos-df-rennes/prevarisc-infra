@@ -8,7 +8,7 @@ use function Castor\exit_code;
 use function Castor\io;
 use function Castor\run;
 
-#[AsTask(name: 'cs', namespace: 'platau', description: 'Fix Plat\'AU application coding style')]
+#[AsTask(name: 'cs', namespace: 'platau', description: 'Corriger le style de code de l’application Plat\'AU')]
 function platauCs(): void
 {
     io()->title('Fixing coding style for Plat\'AU application');
@@ -17,7 +17,7 @@ function platauCs(): void
     exit_code(['docker', 'compose', '--file', 'compose.dev.yaml', 'exec', '-w', '/var/www/html/prevarisc-passerelle-platau', 'app', 'vendor/bin/php-cs-fixer', '--config=vendor/kdubuc/php-cs-fixer-rules/php-cs-fixer.php', 'fix']);
 }
 
-#[AsTask(name: 'refactor', namespace: 'platau', description: 'Refactor Plat\'AU application')]
+#[AsTask(name: 'refactor', namespace: 'platau', description: 'Refactoriser l’application Plat\'AU')]
 function platauRefactor(): void
 {
     io()->title('Refactoring Plat\'AU application');
@@ -26,7 +26,7 @@ function platauRefactor(): void
     run(['docker', 'compose', '--file', 'compose.dev.yaml', 'exec', '-w', '/var/www/html/prevarisc-passerelle-platau', 'app', 'vendor/bin/rector']);
 }
 
-#[AsTask(name: 'analyse', namespace: 'platau', description: 'Analyse Plat\'AU application')]
+#[AsTask(name: 'analyse', namespace: 'platau', description: 'Analyser l’application Plat\'AU')]
 function platauAnalyse(): void
 {
     io()->title('Analysing Plat\'AU application');
@@ -35,9 +35,9 @@ function platauAnalyse(): void
     run(['docker', 'compose', '--file', 'compose.dev.yaml', 'exec', '-w', '/var/www/html/prevarisc-passerelle-platau', 'app', 'vendor/bin/psalm']);
 }
 
-#[AsTask(name: 'dependencies', namespace: 'platau', description: 'Check outdated direct dependencies of the Plat\'AU application')]
+#[AsTask(name: 'dependencies', namespace: 'platau', description: 'Vérifier les dépendances directes obsolètes de l’application Plat\'AU')]
 function platauDependencies(
-    #[ASOption(name: 'limit', mode: InputOption::VALUE_REQUIRED, description: 'Fail when the outdated package count reaches this limit')]
+    #[ASOption(name: 'limit', mode: InputOption::VALUE_REQUIRED, description: 'Échouer lorsque le nombre de paquets obsolètes atteint cette limite')]
     int $limit = 5
 ): void
 {
@@ -57,7 +57,7 @@ function platauDependencies(
     }
 }
 
-#[AsTask(name: 'test', namespace: 'platau', description: 'Test Plat\'AU application')]
+#[AsTask(name: 'test', namespace: 'platau', description: 'Tester l’application Plat\'AU')]
 function platauTest(): void
 {
     io()->title('Testing Plat\'AU application');
