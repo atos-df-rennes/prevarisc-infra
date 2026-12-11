@@ -11,13 +11,13 @@ main        ──[v2.8.0]──────────────────
                  │                                ↑          ↑
 release/2.8      └──────●──────●──────●───────────●          │   (maintenance, supprimée après 2.9 en prod)
                          ↑      ↑      ↑                      │
-bugfix/xxx           ────●  ────●  ────●                      │   (partent de release/2.8, cascade upwards)
+fix/xxx              ────●  ────●  ────●                      │   (partent de release/2.8, cascade upwards)
                          ↓ cascade merge upwards              │
 release/2.9              ●──────●──────●──────────────────────●   (stabilisation → livraison)
                          ↓ cascade merge upwards
 develop     ─────────────●──────●──────●──────────────────────●──▶ (intégration continue)
                          │
-feature/xxx  ────────────●──────────────────▶ develop ou release/2.9
+feat/xxx     ────────────●──────────────────▶ develop ou release/2.9
 ```
 
 ---
@@ -37,8 +37,14 @@ feature/xxx  ────────────●─────────�
 
 - Branche d'**intégration continue**
 - Reçoit les features et bugfixes une fois **stabilisés**
-- Sert de base pour créer de nouvelles branches `release/x.y` et `feature/xxx`
+- Sert de base pour créer de nouvelles branches `release/x.y` et des branches de travail
 - Toujours dans un état **potentiellement livrable**, mais peut contenir des travaux en cours
+
+### Nommage des branches de travail
+
+Utiliser de préférence le format `<type>/<court-descriptif>` pour les branches de travail, par exemple `feat/gestion-commissions`, `fix/correction-pagination`, `security/session-expiree`, `perf/recherche-dossiers` ou `refactor/gestion-commissions`.
+
+Ces préfixes sont indicatifs et la liste n'est pas exhaustive. Les branches structurelles conservent leurs formats dédiés : `release/x.y` et `hotfix/x.y.z`.
 
 ### `release/x.y` _(ex: `release/2.8`, `release/2.9`)_
 
@@ -52,7 +58,7 @@ Cette branche a **deux rôles distincts** selon son état dans le cycle de vie :
 
 **2. Branche de maintenance (après livraison initiale)**
 - Reste active tant qu'une version plus récente n'a pas remplacé celle-ci en production
-- Reçoit les `bugfix/xxx` ciblant cette version
+- Reçoit les branches `fix/xxx` ciblant cette version
 - Les corrections sont **propagées en cascade vers le haut** : `release/2.8` → `release/2.9` → `develop`
 - Permet de livrer des versions patch (`v2.8.17`) sans impacter le travail en cours sur `develop`
 - **Supprimée** une fois que la version suivante (`release/2.9`) est livrée à l'ensemble des clients
@@ -62,18 +68,18 @@ Cette branche a **deux rôles distincts** selon son état dans le cycle de vie :
 > Chaque correctif sur `release/2.8` est cascadé vers `release/2.9` puis `develop`.
 > Une fois v2.9.0 livré à tous les clients, `release/2.8` est supprimée.
 
-### `feature/xxx`
+### Branche de fonctionnalité
 
 - Créée depuis `develop` pour développer **une nouvelle fonctionnalité**
-- Nommage : `feature/nom-court-de-la-feature` (ex: `feature/edition-dossier-phase3`)
+- Exemple de nom : `feat/edition-dossier-phase3`
 - Mergée dans `develop` ou dans la branche `release/x.y` concernée une fois terminée
 
-### `bugfix/xxx`
+### Branche de correction
 
 - Créée depuis **`release/x.y` (version maintenue)** ou `develop` selon le contexte :
   - Si le bug affecte une version en maintenance → partir de `release/x.y`
   - Si le bug n'affecte que le travail en cours → partir de `develop`
-- Nommage : `bugfix/description-courte` (ex: `bugfix/affichage-date-commission`)
+- Exemple de nom : `fix/affichage-date-commission`
 - Mergée dans sa branche source, puis propagée en cascade vers le haut
 
 ### `hotfix/x.y.z`
@@ -118,14 +124,14 @@ Le correctif part de la branche de maintenance et est propagé en cascade vers l
 ```
 1. Créer le bugfix depuis la branche de maintenance
    git checkout release/2.8
-   git checkout -b bugfix/correction-xxx
+   git checkout -b fix/correction-xxx
 
 2. Corriger le bug, commiter
 
 3. Merger dans release/2.8
    git checkout release/2.8
-   git merge --no-ff bugfix/correction-xxx
-   git branch -d bugfix/correction-xxx
+   git merge --no-ff fix/correction-xxx
+   git branch -d fix/correction-xxx
 
 4. Cascader vers release/2.9 (si elle existe)
    git checkout release/2.9
@@ -213,14 +219,15 @@ git push origin vx.y.z
 
 > Le fichier `CHANGELOG.md` est mis à jour automatiquement avec la liste des commits classés par type (`feat`, `fix`, etc.).
 
+Le nom de la branche n'est pas utilisé pour générer le changelog : ce sont les messages de commit qui doivent respecter Conventional Commits (`<type>(<scope>): <description>`). La configuration de `prevarisc-migration/.changelog` classe actuellement `feat`, `perf`, `fix`, `migration`, `style` et `security` dans le changelog ; elle ignore `build`, `chore`, `ci`, `docs`, `refactor`, `revert` et `test`. Un préfixe de branche tel que `security/` ne remplace donc pas un type de commit `security`.
+
 Pour `prevarisc-migration`, la version des assets est automatiquement dérivée de la version de `composer.json`, avec le préfixe `v`. Elle est lue lors de la compilation du conteneur Symfony : le cache doit donc être reconstruit au déploiement.
 
 ---
 
 | Type       | Format                          | Exemple                        |
 |------------|---------------------------------|--------------------------------|
-| Feature    | `feature/nom-court`             | `feature/gestion-commissions`  |
-| Bugfix     | `bugfix/description-courte`     | `bugfix/correction-pagination` |
+| Travail    | `<type>/<court-descriptif>`    | `security/session-expiree`     |
 | Hotfix     | `hotfix/x.y.z`                  | `hotfix/2.8.1`                 |
 | Release    | `release/x.y`                   | `release/2.9`                  |
 | Tag        | `vx.y.z`                        | `v2.9.0`                       |
@@ -233,19 +240,25 @@ Format : `<type>(<scope>): <description>`
 
 | Type     | Usage                                      |
 |----------|--------------------------------------------|
-| `feat`   | Nouvelle fonctionnalité                    |
-| `fix`    | Correction de bug                          |
-| `docs`   | Documentation uniquement                  |
-| `refactor` | Refactoring sans changement de comportement |
-| `test`   | Ajout ou modification de tests             |
-| `chore`  | Tâches annexes (dépendances, config…)      |
+| `feat`      | Nouvelle fonctionnalité                    |
+| `fix`       | Correction de bug                          |
+| `perf`      | Amélioration des performances              |
+| `security`  | Amélioration de la sécurité                |
+| `migration` | Changement lié à la migration Symfony      |
+| `style`     | Amélioration de l'interface utilisateur    |
+| `docs`      | Documentation uniquement                  |
+| `refactor`  | Refactoring sans changement de comportement |
+| `test`      | Ajout ou modification de tests             |
+| `chore`     | Tâches annexes (dépendances, config…)      |
+
+Cette liste donne des exemples de types, elle n'est pas exhaustive. Les catégories présentes dans le changelog et les types ignorés sont définis dans `prevarisc-migration/.changelog`.
 
 Exemples :
 ```
 feat(dossier): ajout nature 21 - Phase 3
 fix(dossier): correction affichage date commission
 docs(git): ajout documentation du flow Git
-hotfix(auth): correction session expirée en production
+fix(auth): correction session expirée en production
 ```
 
 ---
@@ -257,13 +270,13 @@ main        ──[v2.8.0]──────────────────
                  │                                    ↑          ↑
 release/2.8      └──●──────●────●────●────────────────●          │
                     │      ↑    ↑    ↑                            │
-bugfix/xxx          │    ──●  ──●  ──●  (partent de release/2.8) │
+fix/xxx             │    ──●  ──●  ──●  (partent de release/2.8) │
                     │      ↓ cascade merge upwards                │
 release/2.9         └──────●────●────●──────────────────────────►─┘
                            ↓ cascade merge upwards
 develop     ───────────────●────●────●──────────────────────────►──▶
                            │
-feature/xxx            ────●──────────────────────────►─┘ (merge dans develop ou release/x.y)
+feat/xxx                ───●──────────────────────────►─┘ (merge dans develop ou release/x.y)
 ```
 
 ---
